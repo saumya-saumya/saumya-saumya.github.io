@@ -1,0 +1,19 @@
+{
+  "origin": "single assistant-run local synthetic measurement",
+  "python": "3.8.5",
+  "sqlite": "3.40.1",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "input_records": 10000,
+  "trades": 5000,
+  "ingest_seconds": 0.495304,
+  "same_batch_replay_seconds": 0.106138,
+  "current_state_read_seconds": 0.067881,
+  "counts": {
+    "batches": 1,
+    "deliveries": 10000,
+    "business_events": 10000,
+    "current_state": 5000,
+    "quarantined_trades": 0
+  },
+  "limits": "One local SQLite run, no distributed throughput or production SLA established."
+}
