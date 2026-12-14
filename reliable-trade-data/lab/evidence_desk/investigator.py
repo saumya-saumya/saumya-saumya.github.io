@@ -50,31 +50,93 @@ def investigate(case):
             reasons.append(f'{source}: conflicting business-version payloads; current state withheld.')
         record = next((row for row in state['latest'] if row['source'] == source and row['trade_id'] == trade_id), None)
         if record is None:
-            if not any(reason.startswith(source +…1579 tokens truncated…terministic
-classification, record citations and packet hashes, a non-LLM template baseline,
-and mechanical answer-envelope checks. No API key, model, network or package is used.
-It is NOT an AI system already evaluated, a regulatory rules engine, a CDM-conformant
-implementation, a valuation engine or a production reconciliation platform.
+            if not any(reason.startswith(source + ':') for reason in reasons):
+                reasons.append(f'{source}: no validated mapped record in the supplied snapshot; completeness is not established.')
+        else:
+            record = record.copy()
+            resolved[source] = record
+            item = {'source': source, 'as_of': times[source], 'record': record}
+            item['id'] = 'E-' + digest(item)[:16]
+            evidence.append(item)
+    if times['BOOK'] != times['REPORT']:
+        reasons.append('Snapshot cutoffs differ; this input does not establish an aligned comparison or its root cause.')
+    if reasons:
+        packet['decision'] = 'ABSTAIN'
+        packet['flags'] = ['INSUFFICIENT_COMPARABLE_EVIDENCE']
+        packet['allowed_review_steps'] = ['Obtain aligned, validated snapshots and inspect any quarantined records.']
+        packet['baseline_narrative'] = 'Insufficient comparable evidence. No trade correction or regulatory conclusion is supported.'
+    else:
+        for field in FIELDS:
+            a, b = resolved['BOOK'][field], resolved['REPORT'][field]
+            if a != b:
+                packet['flags'].append(FLAGS[field])
+                facts.append({'id': 'F-' + field, 'field': field, 'book_value': a, 'report_value': b,
+                              'evidence_ids': [item['id'] for item in evidence]})
+        packet['decision'] = 'BREAK' if facts else 'MATCH'
+        if facts:
+            packet['allowed_review_steps'] = ['Inspect source records and processing history; have a person confirm any proposed remediation.']
+            packet['baseline_narrative'] = 'Aligned snapshots disagree on: ' + ', '.join(f['field'] for f in facts) + '. The packet does not establish which source is correct or why they diverged.'
+        else:
+            packet['allowed_review_steps'] = ['No field discrepancy found within this fixture scope; retain the comparison evidence.']
+            packet['baseline_narrative'] = 'The validated mapped states agree on version, status, currency and notional_minor. This is not a valuation or compliance conclusion.'
+    if any(f['field'] == 'currency' for f in facts):
+        reasons.append('Currencies differ; no cross-currency subtraction, conversion or exposure calculation is performed.')
+    packet['packet_id'] = 'P-' + digest(packet)
+    return packet
 
-Source-local IDs are joined only through an explicit reviewed synthetic mapping.
-Snapshots must have equal timezone-aware instants before comparison. Conflicts or
-missing evidence force abstention. Latest state uses the parent's version/quarantine
-policy. Currencies are not converted; no economic loss or exposure is calculated.
-The simplified fields do not represent all NDF economics, trade matching or EMIR/ASIC.
+def baseline_answer(packet):
+    """Template output for comparison with a future real model, not a model result."""
+    return {'packet_id': packet['packet_id'], 'decision': packet['decision'],
+            'summary': packet['baseline_narrative'],
+            'fact_ids': [f['id'] for f in packet['facts']],
+            'evidence_ids': [e['id'] for e in packet['evidence']],
+            'review_steps': packet['allowed_review_steps'][:],
+            'generation_method': 'deterministic_template'}
 
-The AI layer is a planned read-only explanation draft, after reliable ingestion,
-correction, recovery and provenance gates. The mechanical validator can reject wrong
-packet IDs, decisions, missing/unknown citations and unapproved actions. It cannot
-establish that prose is true. A test deliberately demonstrates that limitation.
+def validate_answer_envelope(packet, answer):
+    """Mechanical checks only: cannot prove that free-form prose is truthful.
 
-Next: Saumya independently reviews expected outputs and explains one unfamiliar
-case; then build durable ingestion/recovery evidence. Expand to 40 domain-reviewed
-cases across root-cause families and split related variants together to avoid
-train/test leakage. Lock held-out cases before prompt tuning. Compare a real model
-against the template on citation correctness, unsupported causes, contradiction,
-abstention, human time, latency and cost. Model benefit must be measured, not assumed.
+    A semantic human review is still required for unsupported causality, omissions,
+    contradictions and the quality of the proposed explanation.
+    """
+    problems = []
+    if answer.get('packet_id') != packet['packet_id']: problems.append('WRONG_PACKET')
+    if answer.get('decision') != packet['decision']: problems.append('WRONG_DECISION')
+    for field, allowed in [('fact_ids', {f['id'] for f in packet['facts']}),
+                           ('evidence_ids', {e['id'] for e in packet['evidence']})]:
+        values = answer.get(field)
+        if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+            problems.append('INVALID_' + field.upper())
+        elif len(values) != len(set(values)) or set(values) != allowed:
+            problems.append('INCOMPLETE_OR_UNKNOWN_' + field.upper())
+    steps = answer.get('review_steps')
+    if not isinstance(steps, list) or not all(isinstance(s, str) for s in steps) or set(steps) != set(packet['allowed_review_steps']):
+        problems.append('UNAPPROVED_REVIEW_STEP')
+    if not isinstance(answer.get('summary'), str) or not answer['summary'].strip():
+        problems.append('MISSING_SUMMARY')
+    return problems
 
-Eight synthetic scenarios do not establish market performance. This starter was
-prepared with AI assistance; passing tests does not demonstrate Saumya's independent
-competence. No employer code/data, private confirmations or correspondence is used.
-See project-brief.html for research, scope, visibility plan and evidence gates.
+def sample_cases():
+    def event(source, local_id, version=1, seq=1, status='ACTIVE', amount=10000, currency='USD'):
+        return dict(source=source, trade_id=local_id, version=version, arrival_seq=seq,
+                    status=status, notional_minor=amount, currency=currency)
+    def case(id, events, btime='2026-10-20T16:00:00Z'):
+        return dict(id=id, economic_trade_id='SYNTHETIC-NDF-001',
+                    sides={'BOOK': {'trade_id':'B-01','as_of':'2026-10-20T16:00:00Z'},
+                           'REPORT':{'trade_id':'R-77','as_of':btime}}, events=events)
+    a, b = event('BOOK','B-01'), event('REPORT','R-77')
+    return [
+      case('matched', [a,b]),
+      case('cancelled-versus-active', [a,event('BOOK','B-01',2,2,'CANCELLED'),b]),
+      case('amendment-version-gap', [a,event('BOOK','B-01',2,2,amount=12000),b]),
+      case('misaligned-snapshots', [a,b], '2026-10-20T15:00:00Z'),
+      case('conflicting-book-payload', [a,event('BOOK','B-01',amount=13000,seq=2),b]),
+      case('missing-report-evidence', [a]),
+      case('currency-mismatch', [a,event('REPORT','R-77',currency='EUR')]),
+      case('exact-replay', [a,b,copy.deepcopy(a)]),
+    ]
+
+if __name__ == '__main__':
+    packets = [investigate(case) for case in sample_cases()]
+    print(json.dumps({'status':'deterministic prototype; no model invoked',
+                      'packets':packets, 'template_answers':[baseline_answer(p) for p in packets]}, indent=2))
