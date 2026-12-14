@@ -1,0 +1,860 @@
+{
+  "generated_at": "2026-12-14T17:59:17.036438+00:00",
+  "origin": "AI-assisted synthetic portfolio demonstration; not human check-in activity",
+  "environment": {
+    "python": "3.8.5",
+    "sqlite": "3.40.1",
+    "platform": "Windows-10-10.0.26100-SP0"
+  },
+  "elapsed_seconds": 0.123466,
+  "checks": {
+    "same_batch_replay_changes_no_counts": true,
+    "injected_failure_changes_no_committed_counts": true,
+    "reopen_and_retry_verified": true
+  },
+  "stages": [
+    {
+      "stage": "aligned baseline",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "current_state": [
+        {
+          "source": "BOOK",
+          "trade_id": "B-01",
+          "version": 1,
+          "status": "ACTIVE",
+          "notional_minor": 10000,
+          "currency": "USD"
+        },
+        {
+          "source": "REPORT",
+          "trade_id": "R-77",
+          "version": 1,
+          "status": "ACTIVE",
+          "notional_minor": 10000,
+          "currency": "USD"
+        }
+      ],
+      "packet": {
+        "case_id": "durable-synthetic-comparison",
+        "economic_trade_id": "SYNTHETIC-DEMO-1",
+        "origin": "synthetic educational fixture",
+        "decision": "MATCH",
+        "flags": [],
+        "evidence": [
+          {
+            "source": "BOOK",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "BOOK",
+              "trade_id": "B-01",
+              "version": 1,
+              "status": "ACTIVE",
+              "notional_minor": 10000,
+              "currency": "USD"
+            },
+            "id": "E-dd46d4933df4b2af"
+          },
+          {
+            "source": "REPORT",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "REPORT",
+              "trade_id": "R-77",
+              "version": 1,
+              "status": "ACTIVE",
+              "notional_minor": 10000,
+              "currency": "USD"
+            },
+            "id": "E-56ef094ea09d8732"
+          }
+        ],
+        "facts": [],
+        "unknowns": [],
+        "allowed_review_steps": [
+          "No field discrepancy found within this fixture scope; retain the comparison evidence."
+        ],
+        "baseline_narrative": "The validated mapped states agree on version, status, currency and notional_minor. This is not a valuation or compliance conclusion.",
+        "packet_id": "P-8697703affc8d524c396bdb16d1fe7d4a5040edd7e1b4cdfe35543d6b51326f9"
+      },
+      "template_answer": {
+        "packet_id": "P-8697703affc8d524c396bdb16d1fe7d4a5040edd7e1b4cdfe35543d6b51326f9",
+        "decision": "MATCH",
+        "summary": "The validated mapped states agree on version, status, currency and notional_minor. This is not a valuation or compliance conclusion.",
+        "fact_ids": [],
+        "evidence_ids": [
+          "E-dd46d4933df4b2af",
+          "E-56ef094ea09d8732"
+        ],
+        "review_steps": [
+          "No field discrepancy found within this fixture scope; retain the comparison evidence."
+        ],
+        "generation_method": "deterministic_template"
+      },
+      "storage_evidence": {
+        "business_state_sha256": "4dbe76edcd19ac02ae0520d4db09275147e93cda8c80ee9d530dda46806540ae",
+        "counts": {
+          "batches": 1,
+          "deliveries": 2,
+          "business_events": 2,
+          "current_state": 2,
+          "quarantined_trades": 0
+        },
+        "committed_batches": [
+          {
+            "batch_id": "01-baseline",
+            "content_sha256": "9500f4c791b990697f79c23d616833edca05cb3b02e93e642cba9cd79839371f"
+          }
+        ],
+        "snapshot_label_is_caller_declared": true
+      }
+    },
+    {
+      "stage": "BOOK amended; REPORT still old",
+      "expected": "BREAK",
+      "actual": "BREAK",
+      "current_state": [
+        {
+          "source": "BOOK",
+          "trade_id": "B-01",
+          "version": 2,
+          "status": "ACTIVE",
+          "notional_minor": 12000,
+          "currency": "USD"
+        },
+        {
+          "source": "REPORT",
+          "trade_id": "R-77",
+          "version": 1,
+          "status": "ACTIVE",
+          "notional_minor": 10000,
+          "currency": "USD"
+        }
+      ],
+      "packet": {
+        "case_id": "durable-synthetic-comparison",
+        "economic_trade_id": "SYNTHETIC-DEMO-1",
+        "origin": "synthetic educational fixture",
+        "decision": "BREAK",
+        "flags": [
+          "VERSION_DISAGREEMENT",
+          "NOTIONAL_DISAGREEMENT"
+        ],
+        "evidence": [
+          {
+            "source": "BOOK",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "BOOK",
+              "trade_id": "B-01",
+              "version": 2,
+              "status": "ACTIVE",
+              "notional_minor": 12000,
+              "currency": "USD"
+            },
+            "id": "E-2be6b9c050a18634"
+          },
+          {
+            "source": "REPORT",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "REPORT",
+              "trade_id": "R-77",
+              "version": 1,
+              "status": "ACTIVE",
+              "notional_minor": 10000,
+              "currency": "USD"
+            },
+            "id": "E-56ef094ea09d8732"
+          }
+        ],
+        "facts": [
+          {
+            "id": "F-version",
+            "field": "version",
+            "book_value": 2,
+            "report_value": 1,
+            "evidence_ids": [
+              "E-2be6b9c050a18634",
+              "E-56ef094ea09d8732"
+            ]
+          },
+          {
+            "id": "F-notional_minor",
+            "field": "notional_minor",
+            "book_value": 12000,
+            "report_value": 10000,
+            "evidence_ids": [
+              "E-2be6b9c050a18634",
+              "E-56ef094ea09d8732"
+            ]
+          }
+        ],
+        "unknowns": [],
+        "allowed_review_steps": [
+          "Inspect source records and processing history; have a person confirm any proposed remediation."
+        ],
+        "baseline_narrative": "Aligned snapshots disagree on: version, notional_minor. The packet does not establish which source is correct or why they diverged.",
+        "packet_id": "P-e353ae305cce9f2c7d812e89938883739642973d0eecf7a4a48c97357058b7fc"
+      },
+      "template_answer": {
+        "packet_id": "P-e353ae305cce9f2c7d812e89938883739642973d0eecf7a4a48c97357058b7fc",
+        "decision": "BREAK",
+        "summary": "Aligned snapshots disagree on: version, notional_minor. The packet does not establish which source is correct or why they diverged.",
+        "fact_ids": [
+          "F-version",
+          "F-notional_minor"
+        ],
+        "evidence_ids": [
+          "E-2be6b9c050a18634",
+          "E-56ef094ea09d8732"
+        ],
+        "review_steps": [
+          "Inspect source records and processing history; have a person confirm any proposed remediation."
+        ],
+        "generation_method": "deterministic_template"
+      },
+      "storage_evidence": {
+        "business_state_sha256": "14a91847216d0db6e47118263f9aa1d1c23c53f0cdf554cd43edf337878647c5",
+        "counts": {
+          "batches": 2,
+          "deliveries": 3,
+          "business_events": 3,
+          "current_state": 2,
+          "quarantined_trades": 0
+        },
+        "committed_batches": [
+          {
+            "batch_id": "01-baseline",
+            "content_sha256": "9500f4c791b990697f79c23d616833edca05cb3b02e93e642cba9cd79839371f"
+          },
+          {
+            "batch_id": "02-amendment",
+            "content_sha256": "f1d9bdd4bcdc174c5184e1919f23fcf17d1d8b51ec56cc24b9efe1efc4375ba3"
+          }
+        ],
+        "snapshot_label_is_caller_declared": true
+      }
+    },
+    {
+      "stage": "failed catchup leaves committed state unchanged",
+      "expected": "BREAK",
+      "actual": "BREAK",
+      "current_state": [
+        {
+          "source": "BOOK",
+          "trade_id": "B-01",
+          "version": 2,
+          "status": "ACTIVE",
+          "notional_minor": 12000,
+          "currency": "USD"
+        },
+        {
+          "source": "REPORT",
+          "trade_id": "R-77",
+          "version": 1,
+          "status": "ACTIVE",
+          "notional_minor": 10000,
+          "currency": "USD"
+        }
+      ],
+      "packet": {
+        "case_id": "durable-synthetic-comparison",
+        "economic_trade_id": "SYNTHETIC-DEMO-1",
+        "origin": "synthetic educational fixture",
+        "decision": "BREAK",
+        "flags": [
+          "VERSION_DISAGREEMENT",
+          "NOTIONAL_DISAGREEMENT"
+        ],
+        "evidence": [
+          {
+            "source": "BOOK",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "BOOK",
+              "trade_id": "B-01",
+              "version": 2,
+              "status": "ACTIVE",
+              "notional_minor": 12000,
+              "currency": "USD"
+            },
+            "id": "E-2be6b9c050a18634"
+          },
+          {
+            "source": "REPORT",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "REPORT",
+              "trade_id": "R-77",
+              "version": 1,
+              "status": "ACTIVE",
+              "notional_minor": 10000,
+              "currency": "USD"
+            },
+            "id": "E-56ef094ea09d8732"
+          }
+        ],
+        "facts": [
+          {
+            "id": "F-version",
+            "field": "version",
+            "book_value": 2,
+            "report_value": 1,
+            "evidence_ids": [
+              "E-2be6b9c050a18634",
+              "E-56ef094ea09d8732"
+            ]
+          },
+          {
+            "id": "F-notional_minor",
+            "field": "notional_minor",
+            "book_value": 12000,
+            "report_value": 10000,
+            "evidence_ids": [
+              "E-2be6b9c050a18634",
+              "E-56ef094ea09d8732"
+            ]
+          }
+        ],
+        "unknowns": [],
+        "allowed_review_steps": [
+          "Inspect source records and processing history; have a person confirm any proposed remediation."
+        ],
+        "baseline_narrative": "Aligned snapshots disagree on: version, notional_minor. The packet does not establish which source is correct or why they diverged.",
+        "packet_id": "P-e353ae305cce9f2c7d812e89938883739642973d0eecf7a4a48c97357058b7fc"
+      },
+      "template_answer": {
+        "packet_id": "P-e353ae305cce9f2c7d812e89938883739642973d0eecf7a4a48c97357058b7fc",
+        "decision": "BREAK",
+        "summary": "Aligned snapshots disagree on: version, notional_minor. The packet does not establish which source is correct or why they diverged.",
+        "fact_ids": [
+          "F-version",
+          "F-notional_minor"
+        ],
+        "evidence_ids": [
+          "E-2be6b9c050a18634",
+          "E-56ef094ea09d8732"
+        ],
+        "review_steps": [
+          "Inspect source records and processing history; have a person confirm any proposed remediation."
+        ],
+        "generation_method": "deterministic_template"
+      },
+      "storage_evidence": {
+        "business_state_sha256": "14a91847216d0db6e47118263f9aa1d1c23c53f0cdf554cd43edf337878647c5",
+        "counts": {
+          "batches": 2,
+          "deliveries": 3,
+          "business_events": 3,
+          "current_state": 2,
+          "quarantined_trades": 0
+        },
+        "committed_batches": [
+          {
+            "batch_id": "01-baseline",
+            "content_sha256": "9500f4c791b990697f79c23d616833edca05cb3b02e93e642cba9cd79839371f"
+          },
+          {
+            "batch_id": "02-amendment",
+            "content_sha256": "f1d9bdd4bcdc174c5184e1919f23fcf17d1d8b51ec56cc24b9efe1efc4375ba3"
+          }
+        ],
+        "snapshot_label_is_caller_declared": true
+      }
+    },
+    {
+      "stage": "retry after reopen catches REPORT up",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "current_state": [
+        {
+          "source": "BOOK",
+          "trade_id": "B-01",
+          "version": 2,
+          "status": "ACTIVE",
+          "notional_minor": 12000,
+          "currency": "USD"
+        },
+        {
+          "source": "REPORT",
+          "trade_id": "R-77",
+          "version": 2,
+          "status": "ACTIVE",
+          "notional_minor": 12000,
+          "currency": "USD"
+        }
+      ],
+      "packet": {
+        "case_id": "durable-synthetic-comparison",
+        "economic_trade_id": "SYNTHETIC-DEMO-1",
+        "origin": "synthetic educational fixture",
+        "decision": "MATCH",
+        "flags": [],
+        "evidence": [
+          {
+            "source": "BOOK",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "BOOK",
+              "trade_id": "B-01",
+              "version": 2,
+              "status": "ACTIVE",
+              "notional_minor": 12000,
+              "currency": "USD"
+            },
+            "id": "E-2be6b9c050a18634"
+          },
+          {
+            "source": "REPORT",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "REPORT",
+              "trade_id": "R-77",
+              "version": 2,
+              "status": "ACTIVE",
+              "notional_minor": 12000,
+              "currency": "USD"
+            },
+            "id": "E-963967d69dbd3dce"
+          }
+        ],
+        "facts": [],
+        "unknowns": [],
+        "allowed_review_steps": [
+          "No field discrepancy found within this fixture scope; retain the comparison evidence."
+        ],
+        "baseline_narrative": "The validated mapped states agree on version, status, currency and notional_minor. This is not a valuation or compliance conclusion.",
+        "packet_id": "P-9684f14915f95f037a5479ede380d187b8c4d68d03e24d28e0605e61b5a03c3c"
+      },
+      "template_answer": {
+        "packet_id": "P-9684f14915f95f037a5479ede380d187b8c4d68d03e24d28e0605e61b5a03c3c",
+        "decision": "MATCH",
+        "summary": "The validated mapped states agree on version, status, currency and notional_minor. This is not a valuation or compliance conclusion.",
+        "fact_ids": [],
+        "evidence_ids": [
+          "E-2be6b9c050a18634",
+          "E-963967d69dbd3dce"
+        ],
+        "review_steps": [
+          "No field discrepancy found within this fixture scope; retain the comparison evidence."
+        ],
+        "generation_method": "deterministic_template"
+      },
+      "storage_evidence": {
+        "business_state_sha256": "046bba8d0f43a515d1eacfd806c25ea18495a29faea10526e6c7a328006b687c",
+        "counts": {
+          "batches": 3,
+          "deliveries": 4,
+          "business_events": 4,
+          "current_state": 2,
+          "quarantined_trades": 0
+        },
+        "committed_batches": [
+          {
+            "batch_id": "01-baseline",
+            "content_sha256": "9500f4c791b990697f79c23d616833edca05cb3b02e93e642cba9cd79839371f"
+          },
+          {
+            "batch_id": "02-amendment",
+            "content_sha256": "f1d9bdd4bcdc174c5184e1919f23fcf17d1d8b51ec56cc24b9efe1efc4375ba3"
+          },
+          {
+            "batch_id": "03-report-catchup",
+            "content_sha256": "75aa270ff45338732e2ffd010e3ed62c5d5447a1eb663353c7ce6a614d44ece3"
+          }
+        ],
+        "snapshot_label_is_caller_declared": true
+      }
+    },
+    {
+      "stage": "late old event cannot overwrite amendment",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "current_state": [
+        {
+          "source": "BOOK",
+          "trade_id": "B-01",
+          "version": 2,
+          "status": "ACTIVE",
+          "notional_minor": 12000,
+          "currency": "USD"
+        },
+        {
+          "source": "REPORT",
+          "trade_id": "R-77",
+          "version": 2,
+          "status": "ACTIVE",
+          "notional_minor": 12000,
+          "currency": "USD"
+        }
+      ],
+      "packet": {
+        "case_id": "durable-synthetic-comparison",
+        "economic_trade_id": "SYNTHETIC-DEMO-1",
+        "origin": "synthetic educational fixture",
+        "decision": "MATCH",
+        "flags": [],
+        "evidence": [
+          {
+            "source": "BOOK",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "BOOK",
+              "trade_id": "B-01",
+              "version": 2,
+              "status": "ACTIVE",
+              "notional_minor": 12000,
+              "currency": "USD"
+            },
+            "id": "E-2be6b9c050a18634"
+          },
+          {
+            "source": "REPORT",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "REPORT",
+              "trade_id": "R-77",
+              "version": 2,
+              "status": "ACTIVE",
+              "notional_minor": 12000,
+              "currency": "USD"
+            },
+            "id": "E-963967d69dbd3dce"
+          }
+        ],
+        "facts": [],
+        "unknowns": [],
+        "allowed_review_steps": [
+          "No field discrepancy found within this fixture scope; retain the comparison evidence."
+        ],
+        "baseline_narrative": "The validated mapped states agree on version, status, currency and notional_minor. This is not a valuation or compliance conclusion.",
+        "packet_id": "P-9684f14915f95f037a5479ede380d187b8c4d68d03e24d28e0605e61b5a03c3c"
+      },
+      "template_answer": {
+        "packet_id": "P-9684f14915f95f037a5479ede380d187b8c4d68d03e24d28e0605e61b5a03c3c",
+        "decision": "MATCH",
+        "summary": "The validated mapped states agree on version, status, currency and notional_minor. This is not a valuation or compliance conclusion.",
+        "fact_ids": [],
+        "evidence_ids": [
+          "E-2be6b9c050a18634",
+          "E-963967d69dbd3dce"
+        ],
+        "review_steps": [
+          "No field discrepancy found within this fixture scope; retain the comparison evidence."
+        ],
+        "generation_method": "deterministic_template"
+      },
+      "storage_evidence": {
+        "business_state_sha256": "046bba8d0f43a515d1eacfd806c25ea18495a29faea10526e6c7a328006b687c",
+        "counts": {
+          "batches": 4,
+          "deliveries": 5,
+          "business_events": 4,
+          "current_state": 2,
+          "quarantined_trades": 0
+        },
+        "committed_batches": [
+          {
+            "batch_id": "01-baseline",
+            "content_sha256": "9500f4c791b990697f79c23d616833edca05cb3b02e93e642cba9cd79839371f"
+          },
+          {
+            "batch_id": "02-amendment",
+            "content_sha256": "f1d9bdd4bcdc174c5184e1919f23fcf17d1d8b51ec56cc24b9efe1efc4375ba3"
+          },
+          {
+            "batch_id": "03-report-catchup",
+            "content_sha256": "75aa270ff45338732e2ffd010e3ed62c5d5447a1eb663353c7ce6a614d44ece3"
+          },
+          {
+            "batch_id": "04-late-old-event",
+            "content_sha256": "d1055ced2cf3dab753d056941b61c2a625b5b1033017e0085485fb2e97f12836"
+          }
+        ],
+        "snapshot_label_is_caller_declared": true
+      }
+    },
+    {
+      "stage": "cancellation retained for comparison",
+      "expected": "BREAK",
+      "actual": "BREAK",
+      "current_state": [
+        {
+          "source": "BOOK",
+          "trade_id": "B-01",
+          "version": 3,
+          "status": "CANCELLED",
+          "notional_minor": 12000,
+          "currency": "USD"
+        },
+        {
+          "source": "REPORT",
+          "trade_id": "R-77",
+          "version": 2,
+          "status": "ACTIVE",
+          "notional_minor": 12000,
+          "currency": "USD"
+        }
+      ],
+      "packet": {
+        "case_id": "durable-synthetic-comparison",
+        "economic_trade_id": "SYNTHETIC-DEMO-1",
+        "origin": "synthetic educational fixture",
+        "decision": "BREAK",
+        "flags": [
+          "VERSION_DISAGREEMENT",
+          "STATUS_DISAGREEMENT"
+        ],
+        "evidence": [
+          {
+            "source": "BOOK",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "BOOK",
+              "trade_id": "B-01",
+              "version": 3,
+              "status": "CANCELLED",
+              "notional_minor": 12000,
+              "currency": "USD"
+            },
+            "id": "E-ec9bd2fb442de817"
+          },
+          {
+            "source": "REPORT",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "REPORT",
+              "trade_id": "R-77",
+              "version": 2,
+              "status": "ACTIVE",
+              "notional_minor": 12000,
+              "currency": "USD"
+            },
+            "id": "E-963967d69dbd3dce"
+          }
+        ],
+        "facts": [
+          {
+            "id": "F-version",
+            "field": "version",
+            "book_value": 3,
+            "report_value": 2,
+            "evidence_ids": [
+              "E-ec9bd2fb442de817",
+              "E-963967d69dbd3dce"
+            ]
+          },
+          {
+            "id": "F-status",
+            "field": "status",
+            "book_value": "CANCELLED",
+            "report_value": "ACTIVE",
+            "evidence_ids": [
+              "E-ec9bd2fb442de817",
+              "E-963967d69dbd3dce"
+            ]
+          }
+        ],
+        "unknowns": [],
+        "allowed_review_steps": [
+          "Inspect source records and processing history; have a person confirm any proposed remediation."
+        ],
+        "baseline_narrative": "Aligned snapshots disagree on: version, status. The packet does not establish which source is correct or why they diverged.",
+        "packet_id": "P-037452493bd7ad09919d0f1032015f821819a33da1349b887398766b6e215342"
+      },
+      "template_answer": {
+        "packet_id": "P-037452493bd7ad09919d0f1032015f821819a33da1349b887398766b6e215342",
+        "decision": "BREAK",
+        "summary": "Aligned snapshots disagree on: version, status. The packet does not establish which source is correct or why they diverged.",
+        "fact_ids": [
+          "F-version",
+          "F-status"
+        ],
+        "evidence_ids": [
+          "E-ec9bd2fb442de817",
+          "E-963967d69dbd3dce"
+        ],
+        "review_steps": [
+          "Inspect source records and processing history; have a person confirm any proposed remediation."
+        ],
+        "generation_method": "deterministic_template"
+      },
+      "storage_evidence": {
+        "business_state_sha256": "9af8888eb53522ccb8f0f0e48892a31d50cd352f5bd618499bc1d11db8e2b87d",
+        "counts": {
+          "batches": 5,
+          "deliveries": 6,
+          "business_events": 5,
+          "current_state": 2,
+          "quarantined_trades": 0
+        },
+        "committed_batches": [
+          {
+            "batch_id": "01-baseline",
+            "content_sha256": "9500f4c791b990697f79c23d616833edca05cb3b02e93e642cba9cd79839371f"
+          },
+          {
+            "batch_id": "02-amendment",
+            "content_sha256": "f1d9bdd4bcdc174c5184e1919f23fcf17d1d8b51ec56cc24b9efe1efc4375ba3"
+          },
+          {
+            "batch_id": "03-report-catchup",
+            "content_sha256": "75aa270ff45338732e2ffd010e3ed62c5d5447a1eb663353c7ce6a614d44ece3"
+          },
+          {
+            "batch_id": "04-late-old-event",
+            "content_sha256": "d1055ced2cf3dab753d056941b61c2a625b5b1033017e0085485fb2e97f12836"
+          },
+          {
+            "batch_id": "05-cancel",
+            "content_sha256": "f417f1e14febbbcd1f950f9d6c79c88b46e63e172011e3b4c4bd431b831252e0"
+          }
+        ],
+        "snapshot_label_is_caller_declared": true
+      }
+    },
+    {
+      "stage": "conflicting version requires abstention",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "current_state": [
+        {
+          "source": "REPORT",
+          "trade_id": "R-77",
+          "version": 2,
+          "status": "ACTIVE",
+          "notional_minor": 12000,
+          "currency": "USD"
+        }
+      ],
+      "packet": {
+        "case_id": "durable-synthetic-comparison",
+        "economic_trade_id": "SYNTHETIC-DEMO-1",
+        "origin": "synthetic educational fixture",
+        "decision": "ABSTAIN",
+        "flags": [
+          "INSUFFICIENT_COMPARABLE_EVIDENCE"
+        ],
+        "evidence": [
+          {
+            "source": "REPORT",
+            "as_of": "2026-12-14T12:00:00+00:00",
+            "record": {
+              "source": "REPORT",
+              "trade_id": "R-77",
+              "version": 2,
+              "status": "ACTIVE",
+              "notional_minor": 12000,
+              "currency": "USD"
+            },
+            "id": "E-963967d69dbd3dce"
+          }
+        ],
+        "facts": [],
+        "unknowns": [
+          "BOOK: conflicting business-version payloads; current state withheld."
+        ],
+        "allowed_review_steps": [
+          "Obtain aligned, validated snapshots and inspect any quarantined records."
+        ],
+        "baseline_narrative": "Insufficient comparable evidence. No trade correction or regulatory conclusion is supported.",
+        "packet_id": "P-a80a276e88bcdbfaa829a8d9073f6d08e77e92c7a53d464e0ff947e49723131b"
+      },
+      "template_answer": {
+        "packet_id": "P-a80a276e88bcdbfaa829a8d9073f6d08e77e92c7a53d464e0ff947e49723131b",
+        "decision": "ABSTAIN",
+        "summary": "Insufficient comparable evidence. No trade correction or regulatory conclusion is supported.",
+        "fact_ids": [],
+        "evidence_ids": [
+          "E-963967d69dbd3dce"
+        ],
+        "review_steps": [
+          "Obtain aligned, validated snapshots and inspect any quarantined records."
+        ],
+        "generation_method": "deterministic_template"
+      },
+      "storage_evidence": {
+        "business_state_sha256": "c5207798975c2598559c05fa0464c795d2455672c50273bf73782af2b061aa86",
+        "counts": {
+          "batches": 6,
+          "deliveries": 7,
+          "business_events": 6,
+          "current_state": 1,
+          "quarantined_trades": 1
+        },
+        "committed_batches": [
+          {
+            "batch_id": "01-baseline",
+            "content_sha256": "9500f4c791b990697f79c23d616833edca05cb3b02e93e642cba9cd79839371f"
+          },
+          {
+            "batch_id": "02-amendment",
+            "content_sha256": "f1d9bdd4bcdc174c5184e1919f23fcf17d1d8b51ec56cc24b9efe1efc4375ba3"
+          },
+          {
+            "batch_id": "03-report-catchup",
+            "content_sha256": "75aa270ff45338732e2ffd010e3ed62c5d5447a1eb663353c7ce6a614d44ece3"
+          },
+          {
+            "batch_id": "04-late-old-event",
+            "content_sha256": "d1055ced2cf3dab753d056941b61c2a625b5b1033017e0085485fb2e97f12836"
+          },
+          {
+            "batch_id": "05-cancel",
+            "content_sha256": "f417f1e14febbbcd1f950f9d6c79c88b46e63e172011e3b4c4bd431b831252e0"
+          },
+          {
+            "batch_id": "06-conflict",
+            "content_sha256": "eaf8b650e13ad8ea7b11d67e57384aef4aa44e4907f344e9430d65daff48423a"
+          }
+        ],
+        "snapshot_label_is_caller_declared": true
+      }
+    }
+  ],
+  "lineage": [
+    {
+      "batch_id": "01-baseline",
+      "ordinal": 0,
+      "version": 1,
+      "arrival_seq": 1,
+      "payload_sha256": "1a9cf6d5474f8fea629a52b3980b6ac1f3874a7ba9ba03cea1cafc4c62343362"
+    },
+    {
+      "batch_id": "02-amendment",
+      "ordinal": 0,
+      "version": 2,
+      "arrival_seq": 2,
+      "payload_sha256": "9cb33afc8abb3204c17f4d51f7d024c8685d8708e1d52da3c004b9cbaed40826"
+    },
+    {
+      "batch_id": "04-late-old-event",
+      "ordinal": 0,
+      "version": 1,
+      "arrival_seq": 100,
+      "payload_sha256": "1a9cf6d5474f8fea629a52b3980b6ac1f3874a7ba9ba03cea1cafc4c62343362"
+    },
+    {
+      "batch_id": "05-cancel",
+      "ordinal": 0,
+      "version": 3,
+      "arrival_seq": 101,
+      "payload_sha256": "2d1afad4ddb778b9fc5a360d7e09796159ff61f19c4172756f4c8b2df6b9609a"
+    },
+    {
+      "batch_id": "06-conflict",
+      "ordinal": 0,
+      "version": 2,
+      "arrival_seq": 102,
+      "payload_sha256": "a3b573f3ffdba7f4f3a092238876d2fccef7f18b52fc6e43b51700f6588efddd"
+    }
+  ],
+  "limits": [
+    "Synthetic simplified trade fields only.",
+    "No actual model invoked or semantic AI accuracy measured.",
+    "No valuation, exposure, regulatory submission or enterprise-scale claim.",
+    "Snapshot label is supplied by caller; no historical as-of database query.",
+    "SQLite local process-recovery checks do not prove distributed or power-loss resilience."
+  ]
+}

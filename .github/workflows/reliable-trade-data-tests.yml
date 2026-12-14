@@ -1,0 +1,29 @@
+name: Reliable trade data checks
+on:
+  push:
+    branches: [codex/reliable-trade-data-2026-12-14]
+    paths: ['reliable-trade-data/**', '.github/workflows/reliable-trade-data-tests.yml']
+  pull_request:
+    paths: ['reliable-trade-data/**', '.github/workflows/reliable-trade-data-tests.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify durable pipeline
+        working-directory: reliable-trade-data
+        run: python -m unittest discover -s tests -v
+      - name: Verify preserved snapshot engine
+        working-directory: reliable-trade-data
+        run: python -m unittest discover -s lab -p test_trade_state.py -v
+      - name: Verify evidence envelopes
+        working-directory: reliable-trade-data
+        run: python -m unittest discover -s lab/evidence_desk -p test_investigator.py -v
+      - name: Reproduce seven-stage demo
+        working-directory: reliable-trade-data
+        run: python demo.py --output runs/ci-demo

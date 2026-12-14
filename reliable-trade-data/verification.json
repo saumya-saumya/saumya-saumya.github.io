@@ -1,0 +1,77 @@
+{
+  "record_type": "assistant_observed_release_verification_not_human_checkin",
+  "verified_on": "2026-12-14T18:08:07.126263+00:00",
+  "python": "3.8.5",
+  "sqlite": "3.40.1",
+  "tests": [
+    {
+      "suite": "durable pipeline",
+      "count": 16,
+      "result": "passed"
+    },
+    {
+      "suite": "preserved trade state",
+      "count": 18,
+      "result": "passed"
+    },
+    {
+      "suite": "preserved evidence desk",
+      "count": 17,
+      "result": "passed"
+    }
+  ],
+  "total_tests": 51,
+  "demo_stages": 7,
+  "candidate_cli_checks": [
+    {
+      "case": "valid.json",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "output": {
+        "mechanical_errors": [],
+        "mechanically_valid": true,
+        "semantic_truth": "NOT_EVALUATED",
+        "model_invoked": false,
+        "requires_human_review": [
+          "unsupported causal claims",
+          "contradictions",
+          "omissions"
+        ]
+      }
+    },
+    {
+      "case": "invalid.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "output": {
+        "mechanical_errors": [
+          "WRONG_PACKET"
+        ],
+        "mechanically_valid": false,
+        "semantic_truth": "NOT_EVALUATED",
+        "model_invoked": false,
+        "requires_human_review": [
+          "unsupported causal claims",
+          "contradictions",
+          "omissions"
+        ]
+      }
+    }
+  ],
+  "source_sha256": {
+    "benchmark.py": "608d56141c6ba62b230e1869a0fadfb086d204d9187c3d8f440a378be5182c10",
+    "demo.py": "f6e7169199f8861d847c6c27b3af8bdd116d86068b56a3a8a600e0a8c5cf63bd",
+    "evaluate_candidate.py": "80b639e69d38f94a27e308f4dda68a8bf0433758269953915f948859a9033ed0",
+    "pipeline.py": "3a82b80812421142c0460907b58db6e7c0fc621d17b00b760bbbe1c1310568f4",
+    "lab/test_trade_state.py": "b7722b1cef53d857ad7077cbf9b83e226fc137f4add1d89f2f7f693344c03cc3",
+    "lab/trade_state.py": "dd7fb93e96e00db92ada36e3cf3b550bd462ab00476f85e4a13e7eef18b3288d",
+    "lab/evidence_desk/investigator.py": "d962a0bbb9a6d5c77b623279b43a705f007e049bbe7e607078feb84d27bf1a88",
+    "lab/evidence_desk/test_investigator.py": "eaac8254d49a5c918f3989ba886e168d900811bcf26a050d18b219bd48c761eb",
+    "tests/test_pipeline.py": "69d51e10a321c9f2240eefe1a0529cf93d3f090328f7d23e5438053b254887c0"
+  },
+  "limits": [
+    "Local synthetic verification only; no real model or production deployment.",
+    "Process-exit test is before COMMIT; hardware power failure and distributed failure were not tested.",
+    "Independent user walkthrough and domain review remain unverified."
+  ]
+}
